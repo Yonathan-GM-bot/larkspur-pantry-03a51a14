@@ -49,6 +49,15 @@
       "status": "confirmed",
       "reason": "stated in policy:changes",
       "quote": "up to 48 hours before your delivery day"
+    },
+    "packing_cutoff_thu": {
+      "value": "tue 12:00",
+      "unit": "text",
+      "status": "confirmed",
+      "sources": [
+        "order:larkspur-change-1"
+      ],
+      "reason": "change order larkspur-change-1: the cutoff moved; read kitchen_get_cutoffs too, it is the system of record"
     }
   },
   "rules": [
@@ -77,6 +86,33 @@
       "text": "Address changes are treated like other box changes and must be submitted before the applicable packing cutoff for the delivery day.",
       "sources": [
         "q:edge-You can skip, pause "
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "r5",
+      "area": "change",
+      "text": "Spoiled items with a photo are refunded to the customer's card instead of being credited.",
+      "sources": [
+        "order:larkspur-change-1"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "r6",
+      "area": "change",
+      "text": "Thursday's packing cutoff is moved to Tuesday 12:00 (i.e., two days before delivery).",
+      "sources": [
+        "order:larkspur-change-1"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "change-larkspur-change-1",
+      "area": "change order",
+      "text": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+      "sources": [
+        "order:larkspur-change-1"
       ],
       "status": "confirmed"
     }
@@ -220,16 +256,48 @@
     }
   ],
   "approval": {
-    "limit_cents": null,
-    "status": "default",
-    "reason": "no answer or page stated an approval limit: every refund and credit waits for approval (the safe side)",
-    "channel": "approvals",
-    "channel_status": "default",
-    "channel_reason": "no channel named; the guide's generic approvals channel"
+    "limit_cents": 2000,
+    "status": "confirmed",
+    "reason": "change order larkspur-change-1",
+    "channel": "accounts",
+    "channel_status": "confirmed",
+    "channel_reason": "change order larkspur-change-1",
+    "sources": [
+      "order:larkspur-change-1"
+    ]
   },
   "defaults": [],
   "world_reads": [
     "kitchen_get_cutoffs",
     "orders_get_subscription"
+  ],
+  "changes": [
+    {
+      "order_id": "larkspur-change-1",
+      "text": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+      "at": "2026-12-19T22:19:08+00:00",
+      "diff": {
+        "constants": {},
+        "rules": [
+          "r5",
+          "r6"
+        ],
+        "parsed_by": "model",
+        "approval_limit": [
+          null,
+          2000
+        ],
+        "approval_channel": [
+          "approvals",
+          "accounts"
+        ],
+        "cutoffs": {
+          "thu": [
+            null,
+            "tue 12:00"
+          ]
+        }
+      }
+    }
   ]
 }
